@@ -3,6 +3,7 @@ import Hotieler.Definement.CompanyClient;
 import Hotieler.Definement.Room;
 import Hotieler.Definement.StaffClient;
 import java.util.Scanner;
+import Hotieler.StorageSystem.Storage;
 
 import static java.lang.System.exit;
 
@@ -12,11 +13,10 @@ String oldpassword;
 String newuser;
 String newpassword;
 double newbalance;
-ArrayList<CompanyClient> CompanyCount;
-ArrayList<CivilianClient> CivilianCount;
-ArrayList<Room> RoomCount;
-ArrayList<StaffClient> Staffcount;
-
+public ArrayList<CompanyClient> CompanyCount;
+public ArrayList<CivilianClient> CivilianCount;
+public ArrayList<Room> RoomCount;
+public ArrayList<StaffClient> Staffcount;
 void main() {
     System.out.println("Would you like to Sign in or Log in?" +
             " \n1 - Sign in" +
@@ -66,9 +66,9 @@ void CompanyAccountUse() {
             "\n2 - Suite");
     String answer2 = scanner.next();
     if (answer2.equals("1")) {
-
+        System.out.println("Please select the Conference room you wish to purchase");
     }
     if (answer2.equals("2")) {
-
+        System.out.println("Please select the Suite you wish to purchase");
     }
 }
