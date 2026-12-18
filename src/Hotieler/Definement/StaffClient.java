@@ -15,4 +15,8 @@ public class StaffClient {
     public String getPassword() {
         return password;
     }
+
+    public String toString() {
+        return "\n" + "Data= " + getUser() + " " + getPassword();}
 }
+

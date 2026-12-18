@@ -105,7 +105,7 @@ void signin() {
     newbalance = 0.0;
 }
 
-void login() {
+private void login() {
     System.out.println("Please insert your Username");
     olduser = scanner.next();
     System.out.println("Please insert your Password");
@@ -113,7 +113,7 @@ void login() {
     logincheck();
 }
 
-void logincheck() {
+public void logincheck() {
     for (CompanyClient Count : CompanyCount) {
         if (olduser.equals(Count.getUser())) {
             if (oldpassword.equals(Count.getPassword())) {
@@ -125,9 +125,8 @@ void logincheck() {
             }
         }
     }
-
-
 }
+
 void CompanyAccountUse() {
     System.out.println("Which room would you like to purchase?" +
             " \n1 - Conference" +
@@ -136,6 +135,7 @@ void CompanyAccountUse() {
     if (answer1.equals("1")) {
         System.out.println("Please select the Conference room you wish to purchase");
     }
+
     if (answer1.equals("2")) {
         System.out.println("Please select the Suite you wish to purchase");
     }

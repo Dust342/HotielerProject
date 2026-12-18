@@ -30,4 +30,6 @@ public class CompanyClient {
     public void setBalance(double balance) {
         this.balance = balance;
     }
+    public String toString() {
+        return "\n" + "Data= " + getUser() + " " + getPassword() + " " + getRoomownership() + " " + getBalance();}
 }

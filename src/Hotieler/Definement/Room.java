@@ -33,4 +33,8 @@ public class Room {
         this.roomnumber = roomnumber;
         this.capacity = capacity;
     }
-}
+
+    @Override
+    public String toString() {
+        return "\n" + "Data= " + getRoomType() + " " + getCapacity() + " " + getRoomnumber() + " " + getRoomprice();}
+    }
