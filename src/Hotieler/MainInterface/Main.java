@@ -117,8 +117,8 @@ void logincheck() {
     for (CompanyClient Count : CompanyCount) {
         if (olduser.equals(Count.getUser())) {
             if (oldpassword.equals(Count.getPassword())) {
-                CompanyAccountUse();
                 CompanyAffiliate = true;
+                CompanyAccountUse();
             } else {
                 System.out.println("Password incorrect, please try again.");
                 exit(0);
