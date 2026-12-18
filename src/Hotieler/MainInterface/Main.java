@@ -131,20 +131,22 @@ void CompanyAccountUse() {
     System.out.println("Which room would you like to purchase?" +
             " \n1 - Conference" +
             "\n2 - Suite");
-    String answer1 = scanner.next();
-    if (answer1.equals("1")) {
+    String answer2 = scanner.next();
+    if (answer2.equals("1")) {
         System.out.println("Please select the Conference room you wish to purchase");
         for (Room Conferencecheck : RoomCount) {
             if (Conferencecheck.getRoomType().equals("Conference")) {
                 System.out.println(Conferencecheck.getRoomnumber());
+                System.out.println("Conference");
             }
         }
-
-        if (answer1.equals("2")) {
+    } else {
+        if (answer2.equals("2")) {
             System.out.println("Please select the Suite room you wish to purchase");
             for (Room Conferencecheck : RoomCount) {
-                if (Conferencecheck.getRoomType().equals("Conference")) {
+                if (Conferencecheck.getRoomType().equals("Suite")) {
                     System.out.println(Conferencecheck.getRoomnumber());
+                    System.out.println("Suite");
                 }
             }
         }
