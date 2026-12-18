@@ -2,7 +2,7 @@ package Hotieler.Definement;
 
 public class CompanyClient {
 
-    private static String user;
+    private String user;
     private static String password;
     private double balance;
     private String roomownership;
@@ -12,10 +12,10 @@ public class CompanyClient {
         this.balance = balance;
         this.roomownership = roomownership;
     }
-    public static String getUser() {
+    public String getUser() {
         return user;
     }
-    public static String getPassword() {
+    public String getPassword() {
         return password;
     }
     public String getRoomownership() {
