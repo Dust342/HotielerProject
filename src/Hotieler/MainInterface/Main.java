@@ -89,10 +89,10 @@ void main() {
             " \n1 - Sign in" +
             "\n2 - Log in");
     String answer1 = scanner.next();
-    if (answer1.equals("1")) {
+    if (answer1.equals("2")) {
         login();
     }
-    if (answer1.equals("2")) {
+    if (answer1.equals("1")) {
         signin();
     }
 }
@@ -134,9 +134,19 @@ void CompanyAccountUse() {
     String answer1 = scanner.next();
     if (answer1.equals("1")) {
         System.out.println("Please select the Conference room you wish to purchase");
-    }
+        for (Room Conferencecheck : RoomCount) {
+            if (Conferencecheck.getRoomType().equals("Conference")) {
+                System.out.println(Conferencecheck.getRoomnumber());
+            }
+        }
 
-    if (answer1.equals("2")) {
-        System.out.println("Please select the Suite you wish to purchase");
+        if (answer1.equals("2")) {
+            System.out.println("Please select the Suite room you wish to purchase");
+            for (Room Conferencecheck : RoomCount) {
+                if (Conferencecheck.getRoomType().equals("Conference")) {
+                    System.out.println(Conferencecheck.getRoomnumber());
+                }
+            }
+        }
     }
 }

@@ -3,7 +3,7 @@ package Hotieler.Definement;
 public class CompanyClient {
 
     private String user;
-    private static String password;
+    private String password;
     private double balance;
     private String roomownership;
     public CompanyClient(String user, String password, double balance, String roomownership) {
