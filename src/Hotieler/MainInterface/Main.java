@@ -98,6 +98,7 @@ void main() {
     }
 }
 
+// Sign In Inputs
 void signin() {
     System.out.println("Please insert your Username");
     newuser = scanner.next();
@@ -106,6 +107,7 @@ void signin() {
     newbalance = 0.0;
 }
 
+// Log in Inputs
 private void login() {
     System.out.println("Please insert your Username");
     olduser = scanner.next();
@@ -114,42 +116,62 @@ private void login() {
     logincheck();
 }
 
+// Scans the list of accounts for usernames and passwords that match the inputs
 public void logincheck() {
-    for (CompanyClient Count : CompanyCount) {
-        if (olduser.equals(Count.getUser())) {
-            if (oldpassword.equals(Count.getPassword())) {
+    for (CompanyClient CompCount : CompanyCount) {
+        if (olduser.equals(CompCount.getUser())) {
+            if (oldpassword.equals(CompCount.getPassword())) {
                 CompanyAffiliate = true;
-                CompanyAccountUse();
+                AccountUse();
             } else {
-                System.out.println("Password incorrect, please try again.");
-                exit(0);
-            }
-        }
-    }
-}
-
-void CompanyAccountUse() {
-    System.out.println("Which room would you like to purchase?" +
-            " \n1 - Conference" +
-            "\n2 - Suite");
-    String answer2 = scanner.next();
-    if (answer2.equals("1")) {
-        System.out.println("Please select the Conference room you wish to purchase");
-        for (Room Conferencecheck : RoomCount) {
-            if (Conferencecheck.getRoomType().equals("Conference")) {
-                System.out.println(Conferencecheck.getRoomnumber());
-                System.out.println("Conference");
-            }
-        }
-    } else {
-        if (answer2.equals("2")) {
-            System.out.println("Please select the Suite room you wish to purchase");
-            for (Room Conferencecheck : RoomCount) {
-                if (Conferencecheck.getRoomType().equals("Suite")) {
-                    System.out.println(Conferencecheck.getRoomnumber());
-                    System.out.println("Suite");
+                for (CivilianClient CivCount : CivilianCount) {
+                    if (olduser.equals(CivCount.getUser())) {
+                        if (oldpassword.equals(CivCount.getPassword())) {
+                            CompanyAffiliate = false;
+                            AccountUse();
+                        } else {
+                            for (StaffClient StaffCount : Staffcount) {
+                                if (olduser.equals(StaffCount.getUser())) {
+                                    if (oldpassword.equals(StaffCount.getPassword())) {
+                                        StaffAccountUse();
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 }
+        void StaffAccountUse() {
+
+        }
+// the functions of the base user account
+        void AccountUse () {
+            System.out.println("Which room would you like to purchase?" +
+                    " \n1 - Conference" +
+                    "\n2 - Suite");
+            String answer2 = scanner.next();
+            if (answer2.equals("1")) {
+                System.out.println("Please select the Conference room you wish to purchase");
+                for (Room Conferencecheck : RoomCount) {
+                    if (Conferencecheck.getRoomType().equals("Conference")) {
+                        System.out.println(Conferencecheck.getRoomnumber());
+                        System.out.println("Conference");
+                    }
+                }
+            } else {
+                if (answer2.equals("2")) {
+                    System.out.println("Please select the Suite room you wish to purchase");
+                    for (Room Conferencecheck : RoomCount) {
+                        if (Conferencecheck.getRoomType().equals("Suite")) {
+                            System.out.println(Conferencecheck.getRoomnumber());
+                            System.out.println("Suite");
+                        }
+                    }
+                }
+            }
+            System.out.println("Password incorrect, please try again.");
+            exit(0);
+        }
